@@ -16,11 +16,9 @@ import {
     CartesianGrid,
     BarChart,
     Bar,
-    PieChart,
-    Pie,
-    Cell,
     Legend,
 } from "recharts";
+import GraficoTiposDeCorte from "./GraficoTiposDeCorte";
 
 const LABELS_PAGAMENTO = {
     dinheiro: "Dinheiro",
@@ -46,7 +44,6 @@ const ESTILO_TOOLTIP = {
 // no eixo dos gráficos basta "dd/mm"; a data completa aparece no tooltip
 const diaMes = (data) => (data || "").slice(0, 5);
 
-const CORES_PIZZA = ["#22c55e", "#3b82f6", "#facc15", "#ef4444", "#a855f7", "#14b8a6", "#f97316"];
 
 export default function FinancasBarbeiro() {
     const [financas, setFinancas] = useState([]);
@@ -261,30 +258,7 @@ export default function FinancasBarbeiro() {
                     ) : porServico.length === 0 ? (
                         <p className="estado-msg">Nenhum corte concluído no período.</p>
                     ) : (
-                        <ResponsiveContainer width="100%" height={260}>
-                            <PieChart>
-                                <Pie
-                                    data={porServico}
-                                    dataKey="value"
-                                    nameKey="name"
-                                    cx="50%"
-                                    cy="50%"
-                                    outerRadius={85}
-                                    // fatias pequenas sem rótulo, senão os números se sobrepõem (o valor aparece no tooltip)
-                                    label={({ percent }) => (percent >= 0.05 ? `${(percent * 100).toFixed(0)}%` : "")}
-                                    labelLine={false}
-                                >
-                                    {porServico.map((_, index) => (
-                                        <Cell key={index} fill={CORES_PIZZA[index % CORES_PIZZA.length]} />
-                                    ))}
-                                </Pie>
-                                <Tooltip
-                                    {...ESTILO_TOOLTIP}
-                                    formatter={(value, name) => [`${value} corte(s)`, name]}
-                                />
-                                <Legend wrapperStyle={{ fontSize: 13, color: "#9ca3af" }} />
-                            </PieChart>
-                        </ResponsiveContainer>
+                        <GraficoTiposDeCorte dados={porServico} estiloTooltip={ESTILO_TOOLTIP} />
                     )}
                 </div>
 
