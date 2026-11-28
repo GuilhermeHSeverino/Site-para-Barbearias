@@ -43,6 +43,9 @@ const ESTILO_TOOLTIP = {
     itemStyle: { color: "#e5e7eb" },
 };
 
+// no eixo dos gráficos basta "dd/mm"; a data completa aparece no tooltip
+const diaMes = (data) => (data || "").slice(0, 5);
+
 const CORES_PIZZA = ["#22c55e", "#3b82f6", "#facc15", "#ef4444", "#a855f7", "#14b8a6", "#f97316"];
 
 export default function FinancasBarbeiro() {
@@ -217,7 +220,7 @@ export default function FinancasBarbeiro() {
                         <ResponsiveContainer width="100%" height={250}>
                             <LineChart data={linha}>
                                 <CartesianGrid stroke="#2a2a2a" />
-                                <XAxis dataKey="date" stroke="#9ca3af" />
+                                <XAxis dataKey="date" stroke="#9ca3af" tickFormatter={diaMes} minTickGap={12} />
                                 <YAxis stroke="#9ca3af" />
                                 <Tooltip {...ESTILO_TOOLTIP} formatter={(v) => formatar(v)} />
                                 <Line dataKey="saldo" name="Saldo" stroke="#22c55e" strokeWidth={2} dot={false} />
@@ -234,7 +237,7 @@ export default function FinancasBarbeiro() {
                         <ResponsiveContainer width="100%" height={250}>
                             <BarChart data={barras}>
                                 <CartesianGrid stroke="#2a2a2a" />
-                                <XAxis dataKey="dia" stroke="#9ca3af" />
+                                <XAxis dataKey="dia" stroke="#9ca3af" tickFormatter={diaMes} minTickGap={12} />
                                 <YAxis stroke="#9ca3af" />
                                 <Tooltip
                                     {...ESTILO_TOOLTIP}
