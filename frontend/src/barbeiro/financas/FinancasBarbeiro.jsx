@@ -270,7 +270,8 @@ export default function FinancasBarbeiro() {
                                     cx="50%"
                                     cy="50%"
                                     outerRadius={85}
-                                    label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
+                                    // fatias pequenas sem rótulo, senão os números se sobrepõem (o valor aparece no tooltip)
+                                    label={({ percent }) => (percent >= 0.05 ? `${(percent * 100).toFixed(0)}%` : "")}
                                     labelLine={false}
                                 >
                                     {porServico.map((_, index) => (
